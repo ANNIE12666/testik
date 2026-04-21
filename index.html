@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путь Учёного — ФТИ УрФУ</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════════ TITLE SCREEN ═══════════════ -->
+    <section id="start-screen" class="screen active">
+      <div class="title-bg" aria-hidden="true"></div>
+      <div class="title-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="title-body">
+        <header class="game-logo">
+          <div class="logo-atom" aria-hidden="true">⚛</div>
+          <div class="logo-info">
+            <span class="logo-name">ФТИ УрФУ</span>
+            <span class="logo-dept">Физико-технический институт</span>
+          </div>
+        </header>
+        <h1 class="game-title">Путь<br/>Учёного</h1>
+        <p class="game-subtitle">
+          Пройди 10 сцен истории и&nbsp;узнай,<br/>какой трек создан именно для тебя
+        </p>
+        <div class="chip-row">
+          <span class="chip cs">💻 Информатика</span>
+          <span class="chip ph">⚡ Физика</span>
+          <span class="chip ch">🧪 Химия</span>
+        </div>
+        <button id="start-btn" class="btn btn-start">▶ Начать историю</button>
+      </div>
+    </section>
+
+    <!-- ═══════════════ GAME / QUIZ SCREEN ═══════════════ -->
+    <section id="quiz-screen" class="screen">
+
+      <!-- Full-screen scene background -->
+      <div id="scene-bg" class="scene-bg" aria-hidden="true">
+        <div class="scene-particles" id="scene-particles"></div>
+        <div class="scene-vignette"></div>
+      </div>
+
+      <!-- HUD fixed at top -->
+      <div class="game-hud" role="status" aria-live="polite">
+        <div class="hud-info">
+          <span class="hud-scene-num" id="hud-scene-num">Сцена 1</span>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <span class="hud-location" id="hud-location">ФТИ УрФУ</span>
+        </div>
+        <div class="hud-bar-wrap">
+          <div class="hud-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="10">
+            <div id="progress-bar" class="hud-bar-fill"></div>
+          </div>
+          <span class="hud-count">
+            <strong id="q-num">1</strong>/<strong id="q-total">10</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- VN Dialog Box -->
+      <div class="game-dialog-wrap">
+        <div class="game-dialog" id="game-dialog">
+          <div class="dialog-narrator">
+            <span class="narrator-dot" aria-hidden="true"></span>
+            <span class="narrator-name">Рассказчик</span>
+          </div>
+          <p id="narration-text" class="narration-text" aria-live="polite"></p>
+          <div class="dialog-divider" aria-hidden="true"></div>
+          <p id="question-text" class="question-text"></p>
+          <div id="options" class="options-grid"></div>
+        </div>
+        <p class="skip-hint" id="skip-hint">нажми для продолжения</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ RESULT SCREEN ═══════════════ -->
+    <section id="result-screen" class="screen">
+      <div id="result-bg" class="result-bg" aria-hidden="true"></div>
+      <div class="result-body">
+        <div id="result-card" class="result-card">
+          <div class="result-badge" id="result-badge">
+            <span id="res-icon" class="res-icon-inner"></span>
+          </div>
+          <p class="res-program" id="res-program"></p>
+          <h2 class="res-title" id="res-title"></h2>
+          <p class="res-desc" id="res-desc"></p>
+          <p class="res-epilogue" id="res-epilogue"></p>
+          <div class="score-section">
+            <p class="score-label">Распределение баллов</p>
+            <div id="score-bars" class="score-bars"></div>
+          </div>
+          <div class="result-btns">
+            <button id="restart-btn" class="btn btn-secondary">↺ Начать заново</button>
+            <a id="track-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Узнать подробнее →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="js/quiz.js"></script>
+</body>
+</html>
